@@ -360,6 +360,9 @@ img {
 .padding-left-100 {
     padding-left: 100px;
 }
+.padding-top-40 {
+  padding-top: 40px;
+}
 .padding-top-50 {
   padding-top: 50px;
 }
@@ -1774,6 +1777,14 @@ body.no-lines .l2 {
     margin: 0;
     line-height: 1.45;
 }
+/* Shown when the required US checkbox blocks a submit (adm-form-user.html). */
+.fs-coming-soon {
+    color: #b23c00;
+    font-weight: 600;
+}
+.fs-coming-soon[hidden] {
+    display: none;
+}
 .fs-button-group {
     margin-top: 26px;
     text-align: center;
@@ -2031,8 +2042,43 @@ body.no-lines .l2 {
 .blue-bg .paper-meta,
 .blue-bg .paper-item p,
 .blue-violet-bg .faq-question,
-.blue-violet-bg .faq-item p {
+.blue-violet-bg .faq-item p,
+.blue-bg .faq-question,
+.blue-bg .faq-item p {
     color: #fff;
+}
+/* Collapsible FAQ: <details class="faq-item"> with the question in the
+   <summary>. Closed by default; the answer stays in the page for search. */
+details.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+details.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+details.faq-item summary .faq-question {
+    margin: 0;
+}
+details.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: #fff;
+}
+details.faq-item[open] summary::after {
+    content: "\2212";
+}
+details.faq-item summary:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+}
+details.faq-item > p {
+    margin: 12px 40px 0 0;
 }
 .blue-bg .paper-title a:hover {
     text-decoration: underline;
@@ -2374,4 +2420,88 @@ p a:not(.btn):hover,
     .block-grid.sb-enter .block-card:not([hidden]) {
         animation: none;
     }
+}
+
+/* ---------------------------------------------------------------
+   Audience toggle (Agentic Data Market: provider vs. user side).
+   Two plain links styled as a segmented control; each page marks
+   its own side .active.
+---------------------------------------------------------------- */
+.audience-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 auto 50px;
+}
+.audience-toggle-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 6px;
+}
+.audience-toggle a {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid #425367;
+    border-radius: 999px;
+    color: #425367;
+    font-weight: 600;
+    text-decoration: none;
+}
+.audience-toggle a:hover,
+.audience-toggle a:focus {
+    background: #f1f3f6;
+    text-decoration: none;
+}
+.audience-toggle a.active {
+    background: #425367;
+    color: #fff;
+}
+
+/* Hub hero: two equal choices. The hub has no active side, so this is a
+   pair of buttons, not the toggle above. */
+.hero-chooser {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+.hero-chooser-label {
+    flex-basis: 100%;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Form tabs on the hub: switch between the provider and data user forms in
+   place. Same pill shape as .audience-toggle, in white for the coloured
+   background: active is filled, inactive is outlined. */
+.form-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 auto 24px;
+}
+.form-tabs button {
+    padding: 8px 20px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.form-tabs button:hover,
+.form-tabs button:focus-visible {
+    background: rgba(255, 255, 255, 0.25);
+    outline: none;
+}
+.form-tabs button.active {
+    background: #fff;
+    color: #425367;
 }

@@ -158,8 +158,13 @@
                                     </ul>
                                 </li>
 
-                                <li>
-                                    <a href="/agentic-data-market">Agentic Data Market</a>
+                                <li class="dropdown">
+                                    <a href="/agentic-data-market" class="dropdown-toggle" data-toggle="dropdown">Agentic Data Market</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="/agentic-data-market">Overview</a></li>
+                                        <li><a href="/agentic-data-market/providers">For Data Providers</a></li>
+                                        <li><a href="/agentic-data-market/users">For Data Users</a></li>
+                                    </ul>
                                 </li>
 
                                 <li class="dropdown">
@@ -307,7 +312,7 @@
                 <p>If your data is shared across platforms, <a href="/open-sharing">programmable authorization for
                     shared data</a> covers how this layers onto an existing governed-sharing setup.</p>
                 <p>If the data you want agents to reach is something you would sell rather than share internally,
-                    the <a href="/agentic-data-market">Agentic Data Market</a> is the place to list it.</p>
+                    the <a href="/agentic-data-market/providers">Agentic Data Market</a> is the place to list it.</p>
             </div><!-- /.col-md-8 -->
         </div><!-- /.row -->
     </div><!-- /.container -->
@@ -522,10 +527,12 @@
               }
             
               function setField(name, value) {
-                const field = document.querySelector(`[name="${name}"]`);
-                if (field && value) {
+                // Every match, not just the first: a page can carry two forms
+                // (the Agentic Data Market hub does).
+                if (!value) return;
+                document.querySelectorAll(`[name="${name}"]`).forEach(function (field) {
                   field.value = value;
-                }
+                });
               }
             
               // Save first-touch attribution for 90 days.
